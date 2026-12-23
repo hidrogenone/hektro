@@ -1,0 +1,107 @@
+name: HidroVibe
+options:
+  bundleIdPrefix: com.hidrogenone
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    # Sparkle feed and key of the Hektro app (Info.plist SUFeedURL / SUPublicEDKey). Empty in Debug: no feed,
+    # so the updater never starts (UpdateController.isEnabled). Kept at project level: a target-level
+    # configs: block next to another one is silently dropped by xcodegen.
+    HEKTRO_FEED_URL: ""
+    HEKTRO_SPARKLE_KEY: ""
+  configs:
+    Debug:
+      HEKTRO_BUNDLE_SUFFIX: .dev
+    Release:
+      HEKTRO_BUNDLE_SUFFIX: ""
+packages:
+  HidroVibeKit:
+    path: Packages/HidroVibeKit
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+targets:
+  hv-hook:
+    type: tool
+    platform: macOS
+    settings:
+      base:
+        SKIP_INSTALL: YES
+    sources:
+      - path: Packages/HidroVibeKit/Sources/hv-hook
+  HidroVibe:
+    type: application
+    platform: macOS
+    settings:
+      base:
+        # The scheme and target keep the internal name; the bundle the user sees is Hektro.app.
+        PRODUCT_NAME: Hektro
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # make app-test sets HEKTRO_BUNDLE_SUFFIX=.dev so XCUITest never kills the user's Hektro (same bundle id).
+        PRODUCT_BUNDLE_IDENTIFIER: com.hidrogenone.Hektro$(HEKTRO_BUNDLE_SUFFIX)
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    sources:
+      - path: HidroVibe
+    dependencies:
+      - package: HidroVibeKit
+        product: HidroVibeKit
+      - package: Sparkle
+      - target: hv-hook
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    # Programs in a console (Claude Code /voice, dictation) are Hektro's child processes, so macOS asks Hektro
+    # for the mic. Without the entitlement (needed once the hardened runtime is on, as in a distributed build) and the usage string they record pure silence.
+    entitlements:
+      path: HidroVibe/Resources/Hektro.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    info:
+      path: HidroVibe/Resources/Info.plist
+      properties:
+        CFBundleName: Hektro
+        NSMicrophoneUsageDescription: "Hektro needs the microphone so the tools in your consoles, like Claude Code voice mode, can hear you."
+        CFBundleDisplayName: Hektro
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        SUFeedURL: "$(HEKTRO_FEED_URL)"
+        SUPublicEDKey: "$(HEKTRO_SPARKLE_KEY)"
+        SUEnableAutomaticChecks: true
+        SUAutomaticallyUpdate: true
+        SUScheduledCheckInterval: 3600
+        LSMinimumSystemVersion: "14.0"
+        NSPrincipalClass: NSApplication
+  HidroVibeUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: HidroVibeUITests
+    dependencies:
+      - target: HidroVibe
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  HidroVibe:
+    build:
+      targets:
+        HidroVibe: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HidroVibeUITests

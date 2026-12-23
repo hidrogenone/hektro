@@ -1,0 +1,7 @@
+{"timestamp":"2026-10-12T18:00:00.000Z","ordinal":0,"type":"session_meta","payload":{"id":"01a11f24-6121-7f81-b979-232e6dbe02c0","session_id":"01a11f24-6121-7f81-b979-232e6dbe02c0","timestamp":"2026-10-12T18:00:00.000Z","cwd":"/Users/me/myproject","originator":"codex_cli_rs","cli_version":"0.155.1","source":"cli","model_provider":"openai"}}
+{"timestamp":"2026-10-12T18:00:01.000Z","ordinal":1,"type":"event_msg","payload":{"type":"task_started","turn_id":"t1","started_at":1791828001}}
+{"timestamp":"2026-10-12T18:00:02.000Z","ordinal":2,"type":"response_item","payload":{"type":"function_call","id":"fc1","name":"shell","arguments":"{}","call_id":"c1"}}
+{"timestamp":"2026-10-12T18:00:03.000Z","ordinal":3,"type":"event_msg","payload":{"type":"token_count","info":null,"rate_limits":null}}
+{"timestamp":"2026-10-12T18:00:04.000Z","ordinal":4,"type":"response_item","payload":{"type":"function_call_output","id":"fo1","call_id":"c1","output":[]}}
+{"timestamp":"2026-10-12T18:00:05.000Z","ordinal":5,"type":"event_msg","payload":{"type":"task_complete","turn_id":"t1","last_agent_message":"Done.","duration_ms":4000}}
+{"timestamp":"2026-10-12T18:00:06.000Z","ordinal":6,"type":"event_msg","payload":{"type":"turn_aborted","turn_id":"t2"}}

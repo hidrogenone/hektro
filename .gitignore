@@ -1,0 +1,10 @@
+.DS_Store
+/build/
+/HidroVibe.xcodeproj/
+Packages/HidroVibeKit/.build/
+Packages/HidroVibeKit/.swiftpm/
+DerivedData/
+/.superpowers/
+/.build/
+/.swiftpm/
+/node_modules/

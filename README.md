@@ -4,6 +4,8 @@
 
 A native Mac board for your coding agents. Claude Code, Codex and plain zsh consoles run as cards on one large, zoomable board, so you can see which agent is working and which one is waiting for you.
 
+<p align="center"><img src="docs/images/board.jpg" alt="Part of a Hektro board: Claude Code, Codex and zsh cards, one of them waiting for an approval"></p>
+
 ## What it does
 
 - **Board**: real terminals as cards you can move, resize, zoom and arrange in a grid.

@@ -23,6 +23,10 @@ Hektro is free. It has no account of its own, no paywall and no telemetry. Agent
 - Claude Code or Codex, installed and signed in (zsh consoles work without them)
 - To build: an Xcode with Swift 6.2 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 
+## Install
+
+Download `Hektro.dmg` from the [latest release](https://github.com/hidrogenone/hektro/releases/latest), open it and drag Hektro into Applications. The release is signed with a Developer ID and notarized by Apple. It does not update itself yet: watch the repository's releases to hear about a new version.
+
 ## Build
 
 ```sh
@@ -33,7 +37,7 @@ make app-build
 open build/dd/Build/Products/Debug/Hektro.app
 ```
 
-The build is signed ad hoc, and its update feed is empty, so it never updates itself.
+A build made this way is signed ad hoc, and its update feed is empty, so it never updates itself.
 
 ## Test
 
@@ -69,4 +73,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in
 
 Copyright © 2026 HIDROGENONE S.R.L. The code is under the [GNU General Public License v3.0](LICENSE). The Hektro name and logo are not covered by that licence: please give a modified version you distribute its own name and icon.
 
-Hektro uses [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT) and [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT). It is an independent project, not affiliated with Anthropic or OpenAI.
+Hektro uses [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT) and [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT); their full licence texts are in [ThirdPartyLicenses.txt](HidroVibe/Resources/ThirdPartyLicenses.txt), which is also inside the app. Hektro is an independent project, not affiliated with Anthropic or OpenAI.
